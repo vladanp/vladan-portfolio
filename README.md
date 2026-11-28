@@ -39,13 +39,14 @@ source directories.
 
 ```bash
 pnpm build               # strict, minified production build in public/
+pnpm html:validate       # validate generated HTML in public/
 pnpm test                # Chromium and WebKit desktop and mobile, integrity, and Axe tests
 pnpm lighthouse          # local Lighthouse audit against a production server
 pnpm format:check        # formatting validation
 pnpm lint                # lint and type check JavaScript and TypeScript
 pnpm commitlint --last   # validate the latest commit message
-pnpm check               # format, lint, build, browser tests, and Lighthouse
-pnpm site-icons:build    # regenerate browser and install icons
+pnpm check               # format, lint, build, HTML validation, browser tests, and Lighthouse
+pnpm site-icons:build    # regenerate browser, touch, and install icons
 pnpm social-image:build  # regenerate the social preview image
 ```
 
@@ -57,21 +58,23 @@ Install them by running `pnpm install` or `pnpm prepare`.
 
 - `config/_default/`: Hugo site settings and factual portfolio data
 - `content/`: visible Markdown content
-- `layouts/`: base template, page layouts, partials, and `robots.txt`
-- `assets/`: CSS and fingerprinted brand and social images processed by Hugo
-- `static/`: the web manifest, install icons, and typeface
+- `layouts/`: base template, page layouts, partials, web manifest, and
+  `robots.txt`
+- `assets/`: CSS and brand and social images processed by Hugo
+- `static/`: `favicon.ico`, install icons, and typeface
 - `e2e/`: Playwright and Axe validation of generated pages and endpoints
 - `scripts/`: Lighthouse validation and source templates for generated assets
-- `.github/workflows/`: validation, deployment, production auditing, and
-  workflow security checks
+- `.github/`: validation, deployment, production auditing, shared setup action,
+  and workflow security checks
 
 Public identity, contact details, current role data, and external links live in
 `config/_default/params.toml`. Homepage copy lives in
 `content/_index.md`. The editable site icon and social image sources are in
 `scripts/`; their generated files are committed so production builds stay
-static and do not require a browser. When professional details change, update
-the public configuration, homepage content, social image source, and web
-manifest as applicable, then regenerate the affected assets.
+static and do not require a browser. The web manifest is generated from Hugo
+configuration, and the social image generator reads identity details directly
+from `config/_default/`. When professional details change, update the public
+configuration and homepage content, then regenerate the affected assets.
 
 ## Typeface
 
@@ -99,17 +102,18 @@ shift while it loads; recalculate it if the font changes.
 ## CI and deployment
 
 Pull requests to `main` run formatting, linting with type checking, a strict
-production Hugo build, parallel Playwright/Axe tests across Chromium and WebKit,
-endpoint and resource integrity checks, and perfect Lighthouse thresholds across
-performance, accessibility, best practices, and SEO. Pushes to `main` run the
-same validation, then deploy the production build made in that run with
-GitHub's Pages actions, so the deploy job never gets write access to the
-repository. GitHub Pages must use GitHub Actions as its source; the custom
-domain is set in the repository's Pages settings. Browser tests and the local
-Lighthouse audit run against Hugo's server; the deployed files are audited once
-they are live.
-Changes to workflow files are also audited with zizmor, which checks that every
-pinned action SHA matches its version comment.
+production Hugo build, generated HTML validation, parallel Playwright/Axe tests
+across Chromium and WebKit, endpoint and resource integrity checks, and perfect
+Lighthouse thresholds across performance, accessibility, best practices, and
+SEO. Pushes to `main` run the same validation, then deploy the production build
+made in that run with GitHub's Pages actions, so the deploy job never gets write
+access to the repository. GitHub Pages must use GitHub Actions as its source;
+the custom domain is set in the repository's Pages settings. Browser tests and
+the local Lighthouse audit run against Hugo's server; the deployed files are
+audited once they are live.
+Workflow and composite action files are also audited with zizmor on change and
+on a weekly schedule, which checks that every pinned action SHA matches its
+version comment.
 
 After deployment, a separate workflow waits until the matching commit revision
 is live at `vladan.dev` and runs a production Lighthouse audit with three

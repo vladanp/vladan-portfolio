@@ -1,0 +1,18 @@
+{{- $manifest := dict
+  "name" (printf "%s | %s" .Site.Params.name .Site.Params.jobTitle)
+  "short_name" .Site.Params.name
+  "description" .Site.Params.manifestDescription
+  "lang" .Site.Language.Locale
+  "id" "./"
+  "scope" "./"
+  "icons" (slice
+    (dict "src" "android-chrome-192x192.png" "sizes" "192x192" "type" "image/png" "purpose" "any")
+    (dict "src" "android-chrome-512x512.png" "sizes" "512x512" "type" "image/png" "purpose" "any")
+    (dict "src" "android-chrome-maskable-512x512.png" "sizes" "512x512" "type" "image/png" "purpose" "maskable")
+  )
+  "theme_color" "#f5f1e8"
+  "background_color" "#f5f1e8"
+  "display" "standalone"
+  "start_url" "./"
+-}}
+{{- $manifest | jsonify (dict "indent" "  ") }}

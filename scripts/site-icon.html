@@ -5,13 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Vladan Petrovic | Site icon</title>
     <style>
+      * {
+        box-sizing: border-box;
+      }
+
       html,
-      body,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+
+      body.opaque,
+      body.maskable {
+        background: #f5f1e8;
+      }
+
+      body.maskable {
+        padding: 12%;
+      }
+
       img {
         display: block;
         width: 100%;
         height: 100%;
-        margin: 0;
       }
     </style>
   </head>

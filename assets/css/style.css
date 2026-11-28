@@ -29,8 +29,6 @@
   --font-sans:
     "Schibsted Grotesk", "Schibsted Grotesk Fallback", ui-sans-serif,
     -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono:
-    ui-monospace, "SFMono-Regular", "Cascadia Code", "Roboto Mono", monospace;
 
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -40,7 +38,6 @@
   --space-12: 3rem;
   --space-16: 4rem;
   --space-24: 6rem;
-  --space-32: 8rem;
 
   --gutter: clamp(1rem, 4vw, 3rem);
   --site-width: 80rem;
@@ -117,7 +114,6 @@ a:hover {
 }
 
 a:focus-visible,
-button:focus-visible,
 [tabindex]:focus-visible {
   border-radius: 0.125rem;
   outline: var(--focus-outline);
@@ -159,23 +155,6 @@ section {
   text-transform: uppercase;
 }
 
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  font-weight: 600;
-}
-
-.section-lede {
-  max-width: 25ch;
-  margin-bottom: var(--space-8);
-  font-size: clamp(1.75rem, 3.2vw, 3rem);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
-  text-wrap: balance;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -212,6 +191,7 @@ section {
     --color-text: #000000;
     --color-muted: #333333;
     --color-rule: #777777;
+    --color-accent: #000000;
   }
 
   .site-nav,

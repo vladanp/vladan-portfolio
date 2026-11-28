@@ -6,5 +6,17 @@ disableKinds = ["taxonomy", "term", "rss"]
 title = "Vladan Petrovic | Senior Software Engineer"
 copyright = "© Vladan Petrović"
 
+[mediaTypes."application/manifest+json"]
+suffixes = ["json"]
+
+[outputFormats.WebAppManifest]
+mediaType = "application/manifest+json"
+baseName = "manifest"
+isPlainText = true
+notAlternative = true
+
+[outputs]
+home = ["HTML", "WebAppManifest"]
+
 [module.hugoVersion]
 min = "0.169.0"

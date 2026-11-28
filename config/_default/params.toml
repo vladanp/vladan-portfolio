@@ -3,14 +3,16 @@ email = "vladanpetrovic89@gmail.com"
 description = "Vladan Petrovic is a Senior Software Engineer at Rivian specializing in TypeScript, React, Node.js, software architecture, and developer experience."
 
 name = "Vladan Petrović"
+firstName = "Vladan"
+lastName = "Petrović"
 alternateNames = ["Vladan Petrovic", "vladan.dev"]
 jobTitle = "Senior Software Engineer"
 location = "Belgrade, Serbia"
-currentJobTitle = "Senior Software Engineer"
 currentEmployer = "Rivian"
 currentEmployerUrl = "https://rivian.com/"
 currentEmployerLogo = "images/rivian-wordmark.svg"
 socialImageAlt = "Vladan Petrović, Senior Software Engineer, currently at Rivian"
+manifestDescription = "Portfolio of Vladan Petrovic, Senior Software Engineer at Rivian."
 
 knowsAbout = [
   "Full stack software development",
