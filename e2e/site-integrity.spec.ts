@@ -33,7 +33,14 @@ test.describe("generated site integrity", () => {
       start_url: "./",
       theme_color: "#f5f1e8",
     });
-    expect(manifest.icons).toHaveLength(2);
+    expect(manifest.icons).toHaveLength(3);
+    expect(manifest.icons).toContainEqual(
+      expect.objectContaining({
+        purpose: "maskable",
+        sizes: "512x512",
+        src: "android-chrome-maskable-512x512.png",
+      }),
+    );
     await Promise.all(
       manifest.icons.map(async (icon: { src: string }) => {
         const iconURL = new URL(
@@ -45,6 +52,7 @@ test.describe("generated site integrity", () => {
       }),
     );
 
+    expect((await request.get("/favicon.ico")).status()).toBe(200);
     expect((await request.get("/index.xml")).status()).toBe(404);
   });
 
@@ -65,7 +73,7 @@ test.describe("generated site integrity", () => {
       );
     });
 
-    expect(references.length).toBeGreaterThanOrEqual(9);
+    expect(references.length).toBeGreaterThanOrEqual(7);
     await Promise.all(
       references.map(async (reference) => {
         const response = await request.get(reference);
@@ -178,6 +186,50 @@ test.describe("generated site integrity", () => {
       .first()
       .boundingBox();
     expect(toolsetValue!.x).toBeCloseTo(toolsetLabel!.x, 0);
+
+    const approachPaddings = await page
+      .locator(".approach-item")
+      .evaluateAll((items) =>
+        items.map((item) => {
+          const style = getComputedStyle(item);
+          return {
+            left: style.paddingLeft,
+            right: style.paddingRight,
+          };
+        }),
+      );
+    expect(approachPaddings).toEqual(
+      approachPaddings.map(() => ({ left: "0px", right: "0px" })),
+    );
+  });
+
+  test("renders readable dark mode print styles without inverted logos", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: "dark", media: "print" });
+    await page.goto("/");
+
+    const styles = await page.evaluate(() => {
+      const bodyStyle = getComputedStyle(document.body);
+      const logo = document.querySelector(".current-role__logo svg")!;
+      const logoStyle = getComputedStyle(logo);
+      const navStyle = getComputedStyle(document.querySelector(".site-nav")!);
+      return {
+        bodyBackground: bodyStyle.backgroundColor,
+        bodyColor: bodyStyle.color,
+        logoColor: logoStyle.color,
+        logoFilter: logoStyle.filter,
+        navDisplay: navStyle.display,
+      };
+    });
+
+    expect(styles).toEqual({
+      bodyBackground: "rgb(255, 255, 255)",
+      bodyColor: "rgb(0, 0, 0)",
+      logoColor: "rgb(0, 0, 0)",
+      logoFilter: "none",
+      navDisplay: "none",
+    });
   });
 
   test("provides a working keyboard skip link", async ({

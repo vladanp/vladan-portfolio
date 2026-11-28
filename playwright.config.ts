@@ -8,7 +8,7 @@ export default defineConfig({
     timeout: 10000,
   },
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 2 : 1,
+  workers: process.env.CI ? 2 : undefined,
   reporter: [
     ["list"],
     ...(process.env.CI ? [["github"] as const] : []),

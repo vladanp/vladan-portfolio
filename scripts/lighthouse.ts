@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, rm } from "node:fs/promises";
 import path, { dirname } from "node:path";
@@ -24,10 +24,19 @@ const chromeFlags = [
   "--headless=new",
   ...(process.env.CI ? ["--no-sandbox"] : []),
 ].join(" ");
-const thresholds = {
-  performance: 1,
+const categories = [
+  "performance",
+  "accessibility",
+  "best-practices",
+  "seo",
+] as const;
+
+type Category = (typeof categories)[number];
+
+const thresholds: Record<Category, number> = {
   accessibility: 1,
   "best-practices": 1,
+  performance: 1,
   seo: 1,
 };
 
@@ -43,11 +52,22 @@ if (!Number.isInteger(runCount) || runCount < 1 || runCount > 5) {
   throw new Error("LIGHTHOUSE_RUNS must be an integer between 1 and 5.");
 }
 
-function runLighthouse(args, env) {
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function readCategoryScore(report: unknown, category: Category): number | null {
+  if (!isRecord(report) || !isRecord(report.categories)) return null;
+  const entry = report.categories[category];
+  if (!isRecord(entry) || typeof entry.score !== "number") return null;
+  return entry.score;
+}
+
+function runLighthouse(args: string[], env: NodeJS.ProcessEnv): Promise<void> {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [lighthouseCLI, ...args], {
-      stdio: "inherit",
       env,
+      stdio: "inherit",
     });
     child.once("error", reject);
     child.once("exit", (code, signal) => {
@@ -65,7 +85,11 @@ function runLighthouse(args, env) {
   });
 }
 
-async function waitForServer(url, server, deadline = Date.now() + 30_000) {
+async function waitForServer(
+  url: string,
+  server: ChildProcess,
+  deadline = Date.now() + 30_000,
+): Promise<void> {
   if (server.exitCode !== null || server.signalCode !== null) {
     throw new Error("Hugo exited before startup.");
   }
@@ -85,18 +109,22 @@ async function waitForServer(url, server, deadline = Date.now() + 30_000) {
   return waitForServer(url, server, deadline);
 }
 
-function playwrightChromePath() {
+function playwrightChromePath(): string | undefined {
   const executablePath = chromium.executablePath();
   return existsSync(executablePath) ? executablePath : undefined;
 }
 
-function median(values) {
+function median(values: number[]): number {
   const sorted = values.toSorted((left, right) => left - right);
   // With an even count, the lower middle score keeps one weak run visible.
   return sorted[Math.floor((sorted.length - 1) / 2)];
 }
 
-async function collectAuditScores(chromePath, scores, runNumber = 1) {
+async function collectAuditScores(
+  chromePath: string | undefined,
+  scores: Record<Category, number[]>,
+  runNumber = 1,
+): Promise<void> {
   if (runNumber > runCount) return;
 
   const reportPath = path.join(reportDirectory, `lighthouse-${runNumber}.json`);
@@ -117,16 +145,33 @@ async function collectAuditScores(chromePath, scores, runNumber = 1) {
     environment,
   );
 
-  const report = JSON.parse(await readFile(reportPath, "utf8"));
-  for (const category of Object.keys(thresholds)) {
-    scores[category].push(report.categories[category].score);
+  const report: unknown = JSON.parse(await readFile(reportPath, "utf8"));
+  for (const category of categories) {
+    const score = readCategoryScore(report, category);
+    if (score === null) {
+      throw new Error(
+        `Lighthouse returned an invalid score for ${category} on run ${runNumber}.`,
+      );
+    }
+    scores[category].push(score);
   }
 
   return collectAuditScores(chromePath, scores, runNumber + 1);
 }
 
-async function main() {
-  let server;
+async function main(): Promise<void> {
+  let server: ChildProcess | undefined;
+
+  const stopServer = () => {
+    server?.kill();
+  };
+  const handleSignal = (signal: NodeJS.Signals) => {
+    stopServer();
+    process.exit(signal === "SIGINT" ? 130 : 143);
+  };
+
+  process.on("SIGINT", handleSignal);
+  process.on("SIGTERM", handleSignal);
 
   try {
     await rm(reportDirectory, { force: true, recursive: true });
@@ -158,14 +203,18 @@ async function main() {
     }
 
     const chromePath = process.env.CHROME_PATH ?? playwrightChromePath();
-    const scores = Object.fromEntries(
-      Object.keys(thresholds).map((category) => [category, []]),
-    );
+    const scores: Record<Category, number[]> = {
+      accessibility: [],
+      "best-practices": [],
+      performance: [],
+      seo: [],
+    };
 
     await collectAuditScores(chromePath, scores);
 
-    const failures = [];
-    for (const [category, threshold] of Object.entries(thresholds)) {
+    const failures: string[] = [];
+    for (const category of categories) {
+      const threshold = thresholds[category];
       const score = median(scores[category]);
       console.log(
         `${category}: ${Math.round(score * 100)} (minimum ${threshold * 100})`,
@@ -177,11 +226,13 @@ async function main() {
       throw new Error(`Lighthouse thresholds failed: ${failures.join(", ")}`);
     }
   } finally {
-    server?.kill();
+    process.off("SIGINT", handleSignal);
+    process.off("SIGTERM", handleSignal);
+    stopServer();
   }
 }
 
-main().catch((error) => {
+main().catch((error: unknown) => {
   console.error(error instanceof Error ? error.message : error);
   process.exitCode = 1;
 });

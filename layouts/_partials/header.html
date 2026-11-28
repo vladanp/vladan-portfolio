@@ -21,14 +21,14 @@
       <ul class="site-nav__list">
         <li><a href="{{ $sectionPrefix }}#approach">Approach</a></li>
         <li><a href="{{ $sectionPrefix }}#contact">Contact</a></li>
-        {{- with index (where .Site.Params.socialLinks "name" "LinkedIn") 0 }}
+        {{- range .Site.Params.socialLinks }}
           <li>
             <a
               href="{{ .url }}"
               target="_blank"
               rel="me noopener"
-              aria-label="LinkedIn profile, opens in a new tab"
-            >LinkedIn</a>
+              aria-label="{{ .name }} profile, opens in a new tab"
+            >{{ .name }}</a>
           </li>
         {{- end }}
       </ul>

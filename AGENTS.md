@@ -18,13 +18,15 @@ webkit` for initial setup.
 
 - `pnpm dev` serves the site at `http://127.0.0.1:1313/`.
 - `pnpm build` creates a strict, minified production build in `public/`.
+- `pnpm html:validate` validates generated HTML in `public/`.
 - `pnpm test` runs Playwright in Chromium and WebKit on desktop and mobile
   profiles. It starts its own Hugo server, so stop `pnpm dev` first.
 - `pnpm lighthouse` starts and audits a local production Hugo server.
 - `pnpm format:check` and `pnpm lint` run Oxc validation; linting includes
   type aware rules and TypeScript type checking.
 - `pnpm commitlint --last` validates the latest commit message.
-- `pnpm check` runs formatting, linting, build, tests, and Lighthouse.
+- `pnpm check` runs formatting, linting, build, HTML validation, tests, and
+  Lighthouse.
 
 ## Coding Style & Naming Conventions
 

@@ -26,10 +26,16 @@ test.describe("homepage", () => {
     await expect(page.locator(".hero__role")).toHaveText(
       "Senior Software Engineer",
     );
-    await expect(page.locator(".current-role")).toContainText(
-      "Senior Software Engineer",
-    );
+    await expect(page.locator(".current-role")).toContainText("Currently at");
     await expect(page.locator(".current-role")).toContainText("Rivian");
+
+    const navLinks = page.locator(".site-nav a");
+    await expect(navLinks).toHaveText([
+      "Approach",
+      "Contact",
+      "LinkedIn",
+      "GitHub",
+    ]);
 
     await expect(page.locator("main section")).toHaveCount(3);
 
@@ -79,17 +85,19 @@ test.describe("homepage", () => {
     ]);
   });
 
-  test("uses a single lightweight employer image with intrinsic dimensions", async ({
+  test("inlines the employer wordmark SVG with intrinsic dimensions", async ({
     page,
   }) => {
     await page.goto("/");
 
-    const images = page.locator("main img");
-    await expect(images).toHaveCount(1);
-    await expect(images).toHaveAttribute("src", /rivian-wordmark/);
-    await expect(images).toHaveAttribute("width", "409");
-    await expect(images).toHaveAttribute("height", "56");
-    await expect(images).toHaveAttribute("alt", "");
+    await expect(page.locator("main img")).toHaveCount(0);
+    const logoWrapper = page.locator(".current-role__logo");
+    await expect(logoWrapper).toHaveAttribute("aria-hidden", "true");
+    const logoSVG = logoWrapper.locator("svg");
+    await expect(logoSVG).toHaveCount(1);
+    await expect(logoSVG).toHaveAttribute("width", "409");
+    await expect(logoSVG).toHaveAttribute("height", "56");
+    await expect(logoSVG).toHaveAttribute("fill", "currentColor");
   });
 
   test("has consistent search, social, and professional metadata", async ({
@@ -115,6 +123,16 @@ test.describe("homepage", () => {
       "content",
       "index, follow, max-image-preview:large",
     );
+    await expect(page.locator('meta[property="og:type"]')).toHaveAttribute(
+      "content",
+      "profile",
+    );
+    await expect(
+      page.locator('meta[property="profile:first_name"]'),
+    ).toHaveAttribute("content", "Vladan");
+    await expect(
+      page.locator('meta[property="profile:last_name"]'),
+    ).toHaveAttribute("content", "Petrović");
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
       "content",
       "summary_large_image",

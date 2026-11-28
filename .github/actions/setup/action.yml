@@ -1,0 +1,39 @@
+name: Setup toolchain
+description: Install pnpm, Node.js, optional Hugo, and repository dependencies
+
+inputs:
+  install-hugo:
+    description: Whether to install the pinned Hugo binary from .mise.toml
+    required: false
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Setup pnpm
+      uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+
+    - name: Setup Node.js
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version-file: .mise.toml
+        cache: pnpm
+
+    - name: Read Hugo version
+      id: hugo
+      if: inputs.install-hugo == 'true'
+      shell: bash
+      run: |
+        version=$(sed -n 's/^hugo = "\(.*\)"$/\1/p' .mise.toml)
+        test -n "$version"
+        echo "version=$version" >> "$GITHUB_OUTPUT"
+
+    - name: Setup Hugo
+      if: inputs.install-hugo == 'true'
+      uses: peaceiris/actions-hugo@2752ce1d29631191ea3f27c23495fa06139a5b78 # v3.2.1
+      with:
+        hugo-version: ${{ steps.hugo.outputs.version }}
+
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile --ignore-scripts

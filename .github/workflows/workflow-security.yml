@@ -1,15 +1,18 @@
 name: Workflow Security
 
-# Audits workflow changes with zizmor. Online audits also confirm that each
-# pinned action SHA matches its version comment and is not a known
-# vulnerable release, which matters because actions are updated by hand.
+# Audits workflow and composite action files with zizmor. Online audits also
+# confirm that each pinned action SHA matches its version comment and is not a
+# known vulnerable release, which matters because actions are updated by hand.
 on:
   pull_request:
     branches: [main]
-    paths: [".github/workflows/**"]
+    paths: [".github/workflows/**", ".github/actions/**"]
   push:
     branches: [main]
-    paths: [".github/workflows/**"]
+    paths: [".github/workflows/**", ".github/actions/**"]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -31,6 +34,6 @@ jobs:
           persist-credentials: false
 
       - name: Run zizmor
-        run: pipx run --spec zizmor==1.31.1 zizmor --format=github .github/workflows
+        run: pipx run --spec zizmor==1.31.1 zizmor --format=github .github/workflows .github/actions
         env:
           GH_TOKEN: ${{ github.token }}
