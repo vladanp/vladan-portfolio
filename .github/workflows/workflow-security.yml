@@ -34,6 +34,6 @@ jobs:
           persist-credentials: false
 
       - name: Run zizmor
-        run: pipx run --spec zizmor==1.31.1 zizmor --format=github .github/workflows .github/actions
+        run: pipx run --spec zizmor==1.33.1 zizmor --format=github .github/workflows .github/actions
         env:
           GH_TOKEN: ${{ github.token }}
