@@ -33,6 +33,7 @@
 
     <meta name="description" content="{{ $description }}" />
     <meta name="author" content="{{ .Site.Params.searchName }}" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     {{- if $is404 }}
       <meta name="robots" content="noindex" />
     {{- else }}

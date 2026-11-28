@@ -60,9 +60,7 @@ test.describe("homepage", () => {
   }) => {
     await page.goto("/");
 
-    const emailLink = page.locator(
-      'a[href="mailto:vladanpetrovic89@gmail.com"]',
-    );
+    const emailLink = page.locator('a[href="mailto:hello@vladan.dev"]');
     await expect(emailLink).toHaveText(/Email/);
     await expect(emailLink).not.toHaveAttribute("target");
 
@@ -118,6 +116,10 @@ test.describe("homepage", () => {
     await expect(page.locator('meta[name="author"]')).toHaveAttribute(
       "content",
       "Vladan Petrovic",
+    );
+    await expect(page.locator('meta[name="referrer"]')).toHaveAttribute(
+      "content",
+      "strict-origin-when-cross-origin",
     );
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       "content",

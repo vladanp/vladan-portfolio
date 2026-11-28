@@ -194,6 +194,11 @@ section {
     --color-accent: #000000;
   }
 
+  a,
+  .skip-link {
+    transition: none;
+  }
+
   .site-nav,
   .site-footer a,
   .skip-link {
