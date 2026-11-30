@@ -8,6 +8,7 @@ import ogImage from "../assets/images/og-image.png";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import { site } from "../data/site";
+import { buildStructuredData } from "../data/structured-data";
 
 interface Props {
   is404?: boolean;
@@ -29,50 +30,13 @@ const socialImageURL = new URL(ogImage.src, siteOrigin).href;
 
 const structuredData =
   isHome && dateCreated && dateModified
-    ? {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@id": `${homeURL}#website`,
-            "@type": "WebSite",
-            name: site.name,
-            alternateName: [...site.alternateNames],
-            url: homeURL,
-            inLanguage: site.locale,
-          },
-          {
-            "@type": "ProfilePage",
-            name: pageTitle,
-            description,
-            url: homeURL,
-            dateCreated,
-            dateModified,
-            inLanguage: site.locale,
-            isPartOf: { "@id": `${homeURL}#website` },
-            mainEntity: {
-              "@id": `${homeURL}#person`,
-              "@type": "Person",
-              name: site.name,
-              alternateName: site.searchName,
-              description,
-              jobTitle: site.jobTitle,
-              url: homeURL,
-              email: site.email,
-              homeLocation: {
-                "@type": "Place",
-                name: site.location,
-              },
-              sameAs: site.socialLinks.map((link) => link.url),
-              worksFor: {
-                "@type": "Organization",
-                name: site.currentEmployer,
-                url: site.currentEmployerUrl,
-              },
-              knowsAbout: [...site.knowsAbout],
-            },
-          },
-        ],
-      }
+    ? buildStructuredData({
+        homeURL,
+        pageTitle,
+        description,
+        dateCreated,
+        dateModified,
+      })
     : null;
 ---
 

@@ -3,33 +3,36 @@
     color-scheme: light dark;
 
     --color-background: light-dark(
-      oklch(95.88% 0.0127 86.83),
-      oklch(20.88% 0.0042 264.48)
+      oklch(95.4% 0.013 84),
+      oklch(18.5% 0.005 70)
     );
-    --color-text: light-dark(
-      oklch(20.88% 0.0042 264.48),
-      oklch(94.97% 0.0127 86.83)
-    );
-    --color-muted: light-dark(
-      oklch(46.88% 0.0088 80.7),
-      oklch(76.74% 0.0134 86.84)
-    );
-    --color-rule: light-dark(
-      oklch(71.82% 0.0176 79.32),
-      oklch(46.78% 0.0083 88.7)
-    );
-    --color-accent: light-dark(
-      oklch(46.84% 0.1118 34.2),
-      oklch(76.02% 0.0866 45.32)
-    );
+    --color-surface: light-dark(oklch(91.8% 0.016 81), oklch(22.5% 0.007 70));
+    --color-text: light-dark(oklch(19.5% 0.008 65), oklch(94.5% 0.012 85));
+    --color-muted: light-dark(oklch(44.5% 0.013 75), oklch(75.5% 0.014 82));
+    --color-rule: light-dark(oklch(75% 0.018 78), oklch(39% 0.01 75));
+    --color-accent: light-dark(oklch(46% 0.128 34), oklch(75.5% 0.105 42));
     --color-focus: light-dark(
       oklch(46.93% 0.1374 258.65),
       oklch(77.82% 0.1131 259.28)
     );
 
+    --agent-bg: oklch(16% 0.004 70);
+    --agent-surface: oklch(20.5% 0.006 70);
+    --agent-text: oklch(93.5% 0.012 85);
+    --agent-muted: oklch(74% 0.012 82);
+    --agent-rule: oklch(34% 0.008 75);
+    --agent-accent: oklch(75.5% 0.105 42);
+    --agent-key: oklch(79% 0.095 250);
+    --agent-string: oklch(83% 0.095 140);
+
     --font-sans:
       var(--font-schibsted-grotesk), ui-sans-serif, -apple-system,
       BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-serif:
+      "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia,
+      serif;
+    --font-mono:
+      ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 
     --space-2: 0.5rem;
     --space-3: 0.75rem;
@@ -41,18 +44,29 @@
     --space-24: 6rem;
 
     --gutter: clamp(1rem, 4vw, 3rem);
-    --site-width: 80rem;
+    --site-width: 82rem;
+    --header-height: 4.75rem;
     --focus-outline: 3px solid var(--color-focus);
   }
 
   @media (forced-colors: active) {
     :root {
       --color-background: Canvas;
+      --color-surface: Canvas;
       --color-text: CanvasText;
       --color-muted: CanvasText;
       --color-rule: CanvasText;
       --color-accent: LinkText;
       --color-focus: Highlight;
+
+      --agent-bg: Canvas;
+      --agent-surface: Canvas;
+      --agent-text: CanvasText;
+      --agent-muted: CanvasText;
+      --agent-rule: CanvasText;
+      --agent-accent: LinkText;
+      --agent-key: CanvasText;
+      --agent-string: CanvasText;
     }
   }
 }
@@ -70,7 +84,8 @@
   p,
   ul,
   dl,
-  dd {
+  dd,
+  pre {
     margin-top: 0;
   }
 
@@ -133,7 +148,7 @@
   }
 
   section {
-    scroll-margin-top: var(--space-8);
+    scroll-margin-top: calc(var(--header-height) + var(--space-4));
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -171,7 +186,7 @@
 @layer components {
   .skip-link {
     position: fixed;
-    z-index: 10;
+    z-index: 40;
     top: var(--space-4);
     left: var(--space-4);
     padding: var(--space-3) var(--space-4);
@@ -188,9 +203,10 @@
   .eyebrow {
     margin-bottom: var(--space-3);
     color: var(--color-muted);
-    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     line-height: 1.35;
     text-transform: uppercase;
   }
@@ -212,6 +228,7 @@
     :root {
       color-scheme: light;
       --color-background: #ffffff;
+      --color-surface: #f5f5f5;
       --color-text: #000000;
       --color-muted: #333333;
       --color-rule: #777777;
@@ -225,7 +242,8 @@
 
     .site-nav,
     .site-footer a,
-    .skip-link {
+    .skip-link,
+    .view-switch {
       display: none;
     }
   }

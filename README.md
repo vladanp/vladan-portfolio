@@ -58,15 +58,17 @@ Conventional Commit checks. Install them by running `pnpm install` or
 
 ## Repository structure
 
-- `src/data/`: typed public profile settings, Git modification lookup, and
+- `src/data/`: typed public profile settings, Git modification lookup, shared
+  Schema.org structured data builder, build time syntax tokenizers, and
   Markdown generators for `/index.md` and `/llms.txt`
 - `src/content/` and `src/content.config.ts`: Zod validated homepage Markdown
   content
-- `src/layouts/` and `src/components/`: Astro layout and page sections
+- `src/layouts/` and `src/components/`: Astro layout, editorial sections, and
+  zero JavaScript Human and Agent mode views
 - `src/pages/`: homepage, `404.html`, `manifest.json`, `robots.txt`,
   `sitemap.xml`, `llms.txt`, and `index.md` static routes
-- `src/styles/`: layered modern CSS (`@layer`, `light-dark()`, `oklch()`,
-  native nesting) compiled and inlined with Lightning CSS
+- `src/styles/`: layered modern CSS (`@layer`, `:has()`, `light-dark()`,
+  `oklch()`, native nesting) compiled and inlined with Lightning CSS
 - `src/assets/`: fingerprinted images, brand SVGs, and self hosted variable
   font managed by Astro
 - `public/`: `favicon.ico`, install icons, and font license copied unchanged

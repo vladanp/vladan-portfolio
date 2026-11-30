@@ -1,0 +1,72 @@
+---
+import type { HomepageData } from "../data/homepage";
+import { renderHomepageMarkdown } from "../data/markdown";
+import { tokenizeJSON, tokenizeMarkdown } from "../data/syntax";
+
+interface Props {
+  homepage: HomepageData;
+  siteOrigin: URL;
+  structuredData: unknown;
+}
+
+const { homepage, siteOrigin, structuredData } = Astro.props;
+const markdownLines = tokenizeMarkdown(
+  renderHomepageMarkdown(homepage, siteOrigin),
+);
+const jsonLines = tokenizeJSON(structuredData);
+---
+
+<div id="agent-view" class="agent-view">
+  <div class="site-shell agent-view__inner">
+    <div class="agent-view__header">
+      <div>
+        <p class="eyebrow agent-view__eyebrow">Machine readable view</p>
+        <h2 id="agent-view-heading" class="agent-view__title">
+          Plain Markdown and structured data for tools and agents.
+        </h2>
+      </div>
+      <div class="agent-view__actions">
+        <a class="agent-view__endpoint" href="/index.md">
+          <span>Open /index.md</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="agent-view__endpoint" href="/llms.txt">
+          <span>Open /llms.txt</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="agent-view__grid">
+      <div class="agent-pane">
+        <div class="agent-pane__bar">
+          <span>GET /index.md</span>
+          <span class="agent-pane__badge">text/markdown</span>
+        </div>
+        <pre
+          class="agent-pane__pre"
+          tabindex="0"
+        ><code>{markdownLines.map((line) => (
+          <span class="agent-pane__line">{line.map((token) => (
+            <span class={`tok tok--${token.kind}`}>{token.text}</span>
+          ))}</span>
+        ))}</code></pre>
+      </div>
+
+      <div class="agent-pane">
+        <div class="agent-pane__bar">
+          <span>Schema.org ProfilePage</span>
+          <span class="agent-pane__badge">application/ld+json</span>
+        </div>
+        <pre
+          class="agent-pane__pre"
+          tabindex="0"
+        ><code>{jsonLines.map((line) => (
+          <span class="agent-pane__line">{line.map((token) => (
+            <span class={`tok tok--${token.kind}`}>{token.text}</span>
+          ))}</span>
+        ))}</code></pre>
+      </div>
+    </div>
+  </div>
+</div>

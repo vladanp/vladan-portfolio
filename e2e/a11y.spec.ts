@@ -65,4 +65,42 @@ test.describe("accessibility", () => {
       });
     }
   }
+
+  for (const appearance of appearances) {
+    test(`agent view in ${appearance.name} has no detected WCAG 2.2 AA or best practice violations`, async ({
+      page,
+    }) => {
+      await page.emulateMedia(appearance.media);
+      await page.goto("/");
+      await page.locator('label[for="view-agent"]').click();
+      await expect(page.locator("#agent-view")).toBeVisible();
+      await page.evaluate(() =>
+        Promise.all(
+          document.getAnimations().map((animation) => animation.finished),
+        ),
+      );
+
+      const results = await new AxeBuilder({ page })
+        .withTags([
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa",
+          "wcag22aa",
+          "best-practice",
+        ])
+        .options({
+          rules: {
+            "label-content-name-mismatch": { enabled: true },
+            "target-size": { enabled: true },
+          },
+        })
+        .analyze();
+
+      expect(
+        results.violations,
+        JSON.stringify(results.violations, null, 2),
+      ).toEqual([]);
+    });
+  }
 });

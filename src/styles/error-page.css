@@ -12,8 +12,7 @@
   .error-page__code {
     margin-bottom: var(--space-4);
     color: var(--color-accent);
-    font-family:
-      ui-monospace, "SFMono-Regular", "Cascadia Code", "Roboto Mono", monospace;
+    font-family: var(--font-mono);
     font-size: 0.875rem;
     font-weight: 700;
   }

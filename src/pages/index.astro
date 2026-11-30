@@ -1,20 +1,39 @@
 ---
+import AgentView from "../components/AgentView.astro";
 import Approach from "../components/Approach.astro";
 import Contact from "../components/Contact.astro";
 import Hero from "../components/Hero.astro";
 import { getLastModifiedISO } from "../data/git";
 import { getHomepageData } from "../data/homepage";
+import { site } from "../data/site";
+import { buildStructuredData } from "../data/structured-data";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/home.css";
 
 const homepage = await getHomepageData();
 const dateModified = getLastModifiedISO(homepage.date);
+const siteOrigin = Astro.site ?? new URL(site.baseURL);
+const homeURL = new URL("/", siteOrigin).href;
+const structuredData = buildStructuredData({
+  homeURL,
+  pageTitle: site.title,
+  description: site.description,
+  dateCreated: homepage.date,
+  dateModified,
+});
 ---
 
 <BaseLayout dateCreated={homepage.date} dateModified={dateModified}>
   <main id="main-content" tabindex="-1">
-    <Hero homepage={homepage} />
-    <Approach homepage={homepage} />
-    <Contact homepage={homepage} />
+    <div class="human-view">
+      <Hero homepage={homepage} />
+      <Approach homepage={homepage} />
+      <Contact homepage={homepage} />
+    </div>
+    <AgentView
+      homepage={homepage}
+      siteOrigin={siteOrigin}
+      structuredData={structuredData}
+    />
   </main>
 </BaseLayout>

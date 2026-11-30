@@ -14,22 +14,29 @@ const { homepage } = Astro.props;
   class="indexed-section"
   aria-labelledby="approach-heading"
 >
-  <div class="site-shell indexed-section__grid">
-    <SectionHeading id="approach" title={homepage.approachSectionTitle} />
-    <div>
-      <p class="section-lede">{homepage.approachLede}</p>
-      <p class="approach__intro">{homepage.approachIntro}</p>
-      <div class="approach-list">
-        {
-          homepage.approach.map((item) => (
-            <article class="approach-item">
-              <h3>{item.title}</h3>
-              <p>{item.summary}</p>
-            </article>
-          ))
-        }
+  <div class="site-shell approach__shell">
+    <div class="approach__header">
+      <SectionHeading id="approach" title={homepage.approachSectionTitle} />
+      <div class="approach__header-copy">
+        <p class="section-lede">{homepage.approachLede}</p>
+        <p class="approach__intro">{homepage.approachIntro}</p>
       </div>
-      <article class="ai-approach">
+    </div>
+    <div class="approach-list">
+      {
+        homepage.approach.map((item, index) => (
+          <article class="approach-item">
+            <p class="approach-item__index" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}.
+            </p>
+            <h3>{item.title}</h3>
+            <p>{item.summary}</p>
+          </article>
+        ))
+      }
+    </div>
+    <div class="ai-approach">
+      <article class="ai-approach__thesis">
         <p class="eyebrow">{homepage.aiLabel}</p>
         <h3>{homepage.aiTitle}</h3>
         <p>{homepage.aiSummary}</p>
