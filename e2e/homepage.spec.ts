@@ -146,9 +146,16 @@ test.describe("homepage", () => {
     await expect(
       page.locator('link[rel="alternate"][type="text/markdown"]'),
     ).toHaveAttribute("href", "/index.md");
-    await expect(
-      page.locator('script:not([type="application/ld+json"])'),
-    ).toHaveCount(0);
+    const runtimeScripts = page.locator(
+      'script:not([type="application/ld+json"])',
+    );
+    const scriptSources = await runtimeScripts.evaluateAll((scripts) =>
+      scripts.map((script) => script.getAttribute("src")),
+    );
+    expect(scriptSources.length).toBeLessThanOrEqual(1);
+    for (const source of scriptSources) {
+      expect(source).toMatch(/^\/_astro\/.+\.js$/);
+    }
 
     await Promise.all(
       [
@@ -289,6 +296,17 @@ test.describe("homepage", () => {
     await page.locator('label[for="view-agent"]').click();
     await expect(agentRadio).toBeChecked();
     await expect(agentView).toBeVisible();
+    await expect(page.locator(".site-nav a")).toHaveText([
+      "Approach",
+      "Contact",
+      "LinkedIn",
+      "GitHub",
+    ]);
+    await Promise.all(
+      [0, 1, 2, 3].map((index) =>
+        expect(page.locator(".site-nav a").nth(index)).toBeVisible(),
+      ),
+    );
     await expect(agentView).toContainText("# Vladan Petrović");
     await expect(agentView).toContainText('"ProfilePage"');
     await expect(
@@ -298,9 +316,9 @@ test.describe("homepage", () => {
       agentView.getByRole("link", { name: /Raw llms\.txt/ }),
     ).toHaveAttribute("href", "/llms.txt");
 
-    await page.locator('label[for="view-human"]').click();
+    await page.locator(".site-nav a", { hasText: "Approach" }).click();
     await expect(humanRadio).toBeChecked();
     await expect(agentView).toBeHidden();
-    await expect(page.locator("#hero-title")).toBeVisible();
+    await expect(page.locator("#approach")).toBeVisible();
   });
 });

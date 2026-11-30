@@ -17,9 +17,7 @@ const { homepage } = Astro.props;
         <p class="eyebrow">{homepage.profileLabel}</p>
         <p class="hero__role">{site.jobTitle}</p>
       </div>
-      <h1 id="hero-title" class="hero__title">
-        {site.firstName} <em class="hero__title-accent">{site.lastName}</em>
-      </h1>
+      <h1 id="hero-title" class="hero__title">{site.name}</h1>
       <p class="hero__statement">{homepage.heroStatement}</p>
     </div>
     <div class="hero__aside">

@@ -32,10 +32,10 @@ const sectionPrefix = isHome ? "" : "/";
     </div>
     <nav class="site-nav" aria-label="Primary navigation">
       <ul class="site-nav__list">
-        <li class="site-nav__item site-nav__item--section">
+        <li class="site-nav__item">
           <a href={`${sectionPrefix}#approach`}>Approach</a>
         </li>
-        <li class="site-nav__item site-nav__item--section">
+        <li class="site-nav__item">
           <a href={`${sectionPrefix}#contact`}>Contact</a>
         </li>
         {
@@ -84,3 +84,54 @@ const sectionPrefix = isHome ? "" : "/";
     }
   </div>
 </header>
+
+{
+  isHome && (
+    <script>
+      const humanInput = document.getElementById("view-human");
+      const agentInput = document.getElementById("view-agent");
+
+      if (
+        humanInput instanceof HTMLInputElement &&
+        agentInput instanceof HTMLInputElement
+      ) {
+        const returnToHuman = () => {
+          humanInput.checked = true;
+        };
+
+        document
+          .querySelectorAll<HTMLAnchorElement>('.site-nav a[href^="#"]')
+          .forEach((link) => {
+            link.addEventListener("click", (event) => {
+              if (!agentInput.checked) return;
+              const hash = link.getAttribute("href");
+              if (!hash) return;
+              event.preventDefault();
+              returnToHuman();
+              const target = document.getElementById(hash.slice(1));
+              if (target) {
+                history.pushState(null, "", hash);
+                requestAnimationFrame(() => {
+                  target.scrollIntoView();
+                });
+              }
+            });
+          });
+
+        document
+          .querySelector<HTMLAnchorElement>(".site-header__identity")
+          ?.addEventListener("click", (event) => {
+            if (!agentInput.checked) return;
+            event.preventDefault();
+            returnToHuman();
+          });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && agentInput.checked) {
+            returnToHuman();
+          }
+        });
+      }
+    </script>
+  )
+}
