@@ -20,18 +20,18 @@ const jsonLines = tokenizeJSON(structuredData);
   <div class="site-shell agent-view__inner">
     <div class="agent-view__header">
       <div>
-        <p class="eyebrow agent-view__eyebrow">Machine readable view</p>
+        <p class="eyebrow agent-view__eyebrow">Agent view</p>
         <h2 id="agent-view-heading" class="agent-view__title">
-          Plain Markdown and structured data for tools and agents.
+          Same portfolio, ready for AI tools.
         </h2>
       </div>
       <div class="agent-view__actions">
         <a class="agent-view__endpoint" href="/index.md">
-          <span>Open /index.md</span>
+          <span>Raw index.md</span>
           <span aria-hidden="true">↗</span>
         </a>
         <a class="agent-view__endpoint" href="/llms.txt">
-          <span>Open /llms.txt</span>
+          <span>Raw llms.txt</span>
           <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -40,8 +40,8 @@ const jsonLines = tokenizeJSON(structuredData);
     <div class="agent-view__grid">
       <div class="agent-pane">
         <div class="agent-pane__bar">
-          <span>GET /index.md</span>
-          <span class="agent-pane__badge">text/markdown</span>
+          <span>index.md</span>
+          <span class="agent-pane__badge">Markdown</span>
         </div>
         <pre
           class="agent-pane__pre"
@@ -55,8 +55,8 @@ const jsonLines = tokenizeJSON(structuredData);
 
       <div class="agent-pane">
         <div class="agent-pane__bar">
-          <span>Schema.org ProfilePage</span>
-          <span class="agent-pane__badge">application/ld+json</span>
+          <span>Profile schema</span>
+          <span class="agent-pane__badge">JSON LD</span>
         </div>
         <pre
           class="agent-pane__pre"
