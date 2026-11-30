@@ -1,0 +1,6 @@
+@layer reset, tokens, base, layout, components, utilities, print;
+
+@import "./global.css";
+@import "./header.css";
+@import "./footer.css";
+@import "./homepage.css";

@@ -4,30 +4,15 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { chromium } from "@playwright/test";
 
+import { site } from "../src/data/site.ts";
+
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const sourcePath = resolve(projectRoot, "scripts/social-image.html");
-const outputPath = resolve(projectRoot, "assets/images/og-image.png");
+const outputPath = resolve(projectRoot, "src/assets/images/og-image.png");
 
-function readTomlString(content: string, key: string): string {
-  const match = content.match(new RegExp(`^${key}\\s*=\\s*"([^"]+)"`, "m"));
-  if (!match) {
-    throw new Error(`Missing required TOML key: ${key}`);
-  }
-  return match[1];
-}
-
-const [hugoConfig, paramsConfig] = await Promise.all([
-  readFile(resolve(projectRoot, "config/_default/hugo.toml"), "utf8"),
-  readFile(resolve(projectRoot, "config/_default/params.toml"), "utf8"),
-]);
-
-const siteHost = new URL(readTomlString(hugoConfig, "baseURL")).host;
-const name = readTomlString(paramsConfig, "name");
-const jobTitle = readTomlString(paramsConfig, "jobTitle");
-const location = readTomlString(paramsConfig, "location");
-const employerLogoPath = readTomlString(paramsConfig, "currentEmployerLogo");
+const siteHost = new URL(site.baseURL).host;
 const employerLogoSVG = await readFile(
-  resolve(projectRoot, "assets", employerLogoPath),
+  resolve(projectRoot, site.currentEmployerLogoPath),
   "utf8",
 );
 
@@ -62,9 +47,9 @@ try {
     {
       host: siteHost,
       logoSVG: employerLogoSVG,
-      personLocation: location,
-      personName: name,
-      personRole: jobTitle,
+      personLocation: site.location,
+      personName: site.name,
+      personRole: site.jobTitle,
     },
   );
   await page.evaluate(() => document.fonts.ready);

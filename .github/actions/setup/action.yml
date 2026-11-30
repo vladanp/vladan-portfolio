@@ -1,11 +1,5 @@
 name: Setup toolchain
-description: Install pnpm, Node.js, optional Hugo, and repository dependencies
-
-inputs:
-  install-hugo:
-    description: Whether to install the pinned Hugo binary from .mise.toml
-    required: false
-    default: "false"
+description: Install pnpm, Node.js, and repository dependencies
 
 runs:
   using: composite
@@ -18,21 +12,6 @@ runs:
       with:
         node-version-file: .mise.toml
         cache: pnpm
-
-    - name: Read Hugo version
-      id: hugo
-      if: inputs.install-hugo == 'true'
-      shell: bash
-      run: |
-        version=$(sed -n 's/^hugo = "\(.*\)"$/\1/p' .mise.toml)
-        test -n "$version"
-        echo "version=$version" >> "$GITHUB_OUTPUT"
-
-    - name: Setup Hugo
-      if: inputs.install-hugo == 'true'
-      uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
-      with:
-        hugo-version: ${{ steps.hugo.outputs.version }}
 
     - name: Install dependencies
       shell: bash

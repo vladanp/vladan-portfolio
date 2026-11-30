@@ -1,11 +1,15 @@
 {
+  "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
-    "target": "esnext",
-    "module": "nodenext",
-    "types": ["node"],
-    "strict": true,
-    "noEmit": true,
-    "skipLibCheck": true
+    "types": ["node"]
   },
-  "include": ["e2e", "scripts", "playwright.config.ts"]
+  "include": [
+    ".astro/types.d.ts",
+    "astro.config.ts",
+    "e2e",
+    "playwright.config.ts",
+    "scripts",
+    "src"
+  ],
+  "exclude": ["dist"]
 }

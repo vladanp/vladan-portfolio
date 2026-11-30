@@ -1,23 +1,25 @@
 {
   "name": "vladan-portfolio",
   "private": true,
-  "description": "Vladan Petrovic portfolio site built with Hugo",
+  "description": "Vladan Petrovic portfolio site built with Astro",
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "hugo server --renderToMemory --disableFastRender --noHTTPCache --bind 127.0.0.1 --baseURL http://127.0.0.1:1313/",
-    "build": "hugo --environment production --minify --gc --cleanDestinationDir --panicOnWarning --printPathWarnings --printUnusedTemplates",
-    "check": "pnpm format:check && pnpm lint && pnpm build && pnpm html:validate && pnpm test && pnpm lighthouse",
+    "dev": "astro dev --host 127.0.0.1 --port 4321",
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "build": "astro build",
+    "typecheck": "astro check",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build && pnpm html:validate && pnpm test && pnpm lighthouse",
     "commitlint": "commitlint",
-    "html:validate": "html-validate \"public/**/*.html\"",
+    "html:validate": "html-validate \"dist/**/*.html\"",
     "test": "playwright test",
     "test:ui": "playwright test --ui",
     "test:headed": "playwright test --headed",
     "test:debug": "playwright test --debug",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
+    "lint": "astro sync && oxlint",
+    "lint:fix": "astro sync && oxlint --fix",
     "lighthouse": "node scripts/lighthouse.ts",
     "lighthouse:production": "node scripts/lighthouse.ts https://vladan.dev/",
     "release": "semantic-release",
@@ -25,7 +27,11 @@
     "social-image:build": "node scripts/generate-social-image.ts",
     "prepare": "lefthook install"
   },
+  "dependencies": {
+    "astro": "7.4.13"
+  },
   "devDependencies": {
+    "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.0",
     "@commitlint/cli": "21.2.4",
     "@commitlint/config-conventional": "21.2.4",
@@ -34,10 +40,12 @@
     "html-validate": "11.21.1",
     "lefthook": "2.2.1",
     "lighthouse": "13.5.0",
+    "lightningcss": "1.33.0",
     "oxfmt": "0.79.0",
     "oxlint": "1.94.0",
     "oxlint-tsgolint": "7.0.2008",
-    "semantic-release": "26.0.1"
+    "semantic-release": "26.0.1",
+    "typescript": "6.0.3"
   },
   "engines": {
     "node": ">=26.13.1 <27"

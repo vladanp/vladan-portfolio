@@ -1,0 +1,20 @@
+---
+import Approach from "../components/Approach.astro";
+import Contact from "../components/Contact.astro";
+import Hero from "../components/Hero.astro";
+import { getLastModifiedISO } from "../data/git";
+import { getHomepageData } from "../data/homepage";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/home.css";
+
+const homepage = await getHomepageData();
+const dateModified = getLastModifiedISO(homepage.date);
+---
+
+<BaseLayout dateCreated={homepage.date} dateModified={dateModified}>
+  <main id="main-content" tabindex="-1">
+    <Hero homepage={homepage} />
+    <Approach homepage={homepage} />
+    <Contact homepage={homepage} />
+  </main>
+</BaseLayout>

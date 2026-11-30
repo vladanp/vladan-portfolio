@@ -17,32 +17,32 @@ const sourcePath = resolve(projectRoot, "scripts/site-icon.html");
 const outputs: readonly IconSpec[] = [
   {
     mode: "transparent",
-    relativePath: "assets/images/favicon-16x16.png",
+    relativePath: "src/assets/images/favicon-16x16.png",
     size: 16,
   },
   {
     mode: "transparent",
-    relativePath: "assets/images/favicon-32x32.png",
+    relativePath: "src/assets/images/favicon-32x32.png",
     size: 32,
   },
   {
     mode: "opaque",
-    relativePath: "assets/images/apple-touch-icon.png",
+    relativePath: "src/assets/images/apple-touch-icon.png",
     size: 180,
   },
   {
     mode: "opaque",
-    relativePath: "static/android-chrome-192x192.png",
+    relativePath: "public/android-chrome-192x192.png",
     size: 192,
   },
   {
     mode: "opaque",
-    relativePath: "static/android-chrome-512x512.png",
+    relativePath: "public/android-chrome-512x512.png",
     size: 512,
   },
   {
     mode: "maskable",
-    relativePath: "static/android-chrome-maskable-512x512.png",
+    relativePath: "public/android-chrome-maskable-512x512.png",
     size: 512,
   },
 ];
@@ -96,10 +96,10 @@ try {
   if (failure) throw failure.reason;
 
   const favicon32 = await readFile(
-    resolve(projectRoot, "assets/images/favicon-32x32.png"),
+    resolve(projectRoot, "src/assets/images/favicon-32x32.png"),
   );
   await writeFile(
-    resolve(projectRoot, "static/favicon.ico"),
+    resolve(projectRoot, "public/favicon.ico"),
     buildIcoFromPng(favicon32, 32),
   );
 } finally {

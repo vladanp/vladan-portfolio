@@ -10,8 +10,9 @@
     "typeCheck": true
   },
   "ignorePatterns": [
-    "public/**",
-    "resources/**",
+    "dist/**",
+    ".astro/**",
+    ".astro-*-dist/**",
     "playwright-report/**",
     "e2e-results/**",
     ".lighthouseci/**"

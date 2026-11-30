@@ -1,0 +1,44 @@
+---
+import RivianWordmark from "../assets/images/rivian-wordmark.svg";
+import type { HomepageData } from "../data/homepage";
+import { site } from "../data/site";
+
+interface Props {
+  homepage: HomepageData;
+}
+
+const { homepage } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="site-shell hero__inner">
+    <div class="hero__context">
+      <p class="eyebrow">{homepage.profileLabel}</p>
+      <p class="hero__location">{site.location}</p>
+    </div>
+    <div>
+      <h1 id="hero-title" class="hero__title">{site.name}</h1>
+      <p class="hero__role">{site.jobTitle}</p>
+      <p class="hero__statement">{homepage.heroStatement}</p>
+      <div class="current-role">
+        <p class="eyebrow">{homepage.currentRoleLabel}</p>
+        <p class="current-role__position">
+          <a
+            class="employer-wordmark"
+            href={site.currentEmployerUrl}
+            aria-label={`${site.currentEmployer} company website, opens in a new tab`}
+            target="_blank"
+            rel="external noopener"
+          >
+            <span class="employer-wordmark__name visually-hidden"
+              >{site.currentEmployer}</span
+            >
+            <span class="current-role__logo" aria-hidden="true">
+              <RivianWordmark />
+            </span>
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

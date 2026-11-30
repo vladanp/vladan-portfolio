@@ -30,8 +30,6 @@ jobs:
 
       - name: Setup toolchain
         uses: $/.github/actions/setup
-        with:
-          install-hugo: "true"
 
       - name: Validate Conventional Commits
         if: github.event_name == 'pull_request'
@@ -59,13 +57,13 @@ jobs:
       - name: Lint and type check JavaScript and TypeScript
         run: pnpm lint
 
-      - name: Validate Hugo configuration
-        run: hugo config --environment production > /dev/null
+      - name: Check Astro templates and types
+        run: pnpm typecheck
 
       - name: Build production site
         run: pnpm build
         env:
-          HUGO_PARAMS_BUILDREVISION: ${{ github.sha }}
+          BUILD_REVISION: ${{ github.sha }}
 
       - name: Validate generated HTML
         run: pnpm html:validate
@@ -74,7 +72,7 @@ jobs:
         if: github.event_name == 'push'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: public/
+          path: dist/
 
   test:
     name: Browser tests (${{ matrix.browser }})
@@ -99,8 +97,6 @@ jobs:
 
       - name: Setup toolchain
         uses: $/.github/actions/setup
-        with:
-          install-hugo: "true"
 
       - name: Cache Playwright browsers
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
