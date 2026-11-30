@@ -1,11 +1,14 @@
 pre-commit:
   commands:
     format-check:
-      glob: "*.{ts,js,mjs,css,json,yml,yaml,md,toml}"
+      glob: "*.{ts,js,mjs,css,html,json,yml,yaml,md,toml}"
       run: pnpm format:check
     lint:
       glob: "*.{ts,js,mjs}"
       run: pnpm lint
+    typecheck:
+      glob: "*.{ts,astro}"
+      run: pnpm typecheck
 
 commit-msg:
   commands:

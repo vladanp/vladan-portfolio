@@ -1,0 +1,51 @@
+---
+import { site } from "../data/site";
+
+interface Props {
+  isHome: boolean;
+}
+
+const { isHome } = Astro.props;
+const sectionPrefix = isHome ? "" : "/";
+---
+
+<header class="site-header">
+  <div class="site-shell site-header__inner">
+    <a
+      class="site-header__identity"
+      href="/"
+      aria-current={isHome ? "page" : undefined}
+    >
+      <svg
+        class="site-header__mark"
+        viewBox="5 6 22 21"
+        width="22"
+        height="21"
+        aria-hidden="true"
+      >
+        <path d="M5 6h5l6 17 6-17h5l-8.5 21h-5z" fill="currentColor"></path>
+      </svg>
+      <span class="site-header__name visually-hidden">{site.name}</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <ul class="site-nav__list">
+        <li><a href={`${sectionPrefix}#approach`}>Approach</a></li>
+        <li><a href={`${sectionPrefix}#contact`}>Contact</a></li>
+        {
+          site.socialLinks.map((link) => (
+            <li>
+              <a
+                href={link.url}
+                target="_blank"
+                rel="me noopener"
+                aria-label={`${link.name} profile, opens in a new tab`}
+              >
+                {link.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

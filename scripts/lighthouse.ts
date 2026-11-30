@@ -12,7 +12,9 @@ const requestedURL = process.argv[2];
 const targetURL = new URL(requestedURL ?? localURL);
 const projectRoot = path.resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const reportDirectory = path.join(projectRoot, ".lighthouseci");
-// Node runs the CLI directly because spawning "pnpm" without a shell fails on Windows.
+const previewOutDir = path.join(projectRoot, ".astro-lighthouse-dist");
+// Node runs CLIs directly because spawning "pnpm" without a shell fails on Windows.
+const astroCLI = path.join(projectRoot, "node_modules/astro/bin/astro.mjs");
 const lighthouseCLI = path.join(
   projectRoot,
   "node_modules/lighthouse/cli/index.js",
@@ -63,9 +65,15 @@ function readCategoryScore(report: unknown, category: Category): number | null {
   return entry.score;
 }
 
-function runLighthouse(args: string[], env: NodeJS.ProcessEnv): Promise<void> {
+function runNodeCLI(
+  cliPath: string,
+  args: string[],
+  env: NodeJS.ProcessEnv,
+  label: string,
+): Promise<void> {
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [lighthouseCLI, ...args], {
+    const child = spawn(process.execPath, [cliPath, ...args], {
+      cwd: projectRoot,
       env,
       stdio: "inherit",
     });
@@ -78,7 +86,7 @@ function runLighthouse(args: string[], env: NodeJS.ProcessEnv): Promise<void> {
 
       reject(
         new Error(
-          `Lighthouse exited with ${signal ? `signal ${signal}` : `code ${code}`}`,
+          `${label} exited with ${signal ? `signal ${signal}` : `code ${code}`}`,
         ),
       );
     });
@@ -91,7 +99,7 @@ async function waitForServer(
   deadline = Date.now() + 30_000,
 ): Promise<void> {
   if (server.exitCode !== null || server.signalCode !== null) {
-    throw new Error("Hugo exited before startup.");
+    throw new Error("Astro preview exited before startup.");
   }
 
   try {
@@ -102,7 +110,9 @@ async function waitForServer(
   }
 
   if (Date.now() >= deadline) {
-    throw new Error(`Hugo did not become ready at ${url} within 30 seconds.`);
+    throw new Error(
+      `Astro preview did not become ready at ${url} within 30 seconds.`,
+    );
   }
 
   await delay(250);
@@ -132,7 +142,8 @@ async function collectAuditScores(
     ? { ...process.env, CHROME_PATH: chromePath }
     : process.env;
 
-  await runLighthouse(
+  await runNodeCLI(
+    lighthouseCLI,
     [
       targetURL.href,
       "--quiet",
@@ -143,6 +154,7 @@ async function collectAuditScores(
       `--output-path=${reportPath}`,
     ],
     environment,
+    "Lighthouse",
   );
 
   const report: unknown = JSON.parse(await readFile(reportPath, "utf8"));
@@ -178,25 +190,20 @@ async function main(): Promise<void> {
     await mkdir(reportDirectory, { recursive: true });
 
     if (!requestedURL) {
+      const previewEnv: NodeJS.ProcessEnv = {
+        ...process.env,
+        ASTRO_OUT_DIR: previewOutDir,
+        SITE_URL: localURL,
+      };
+      await runNodeCLI(astroCLI, ["build"], previewEnv, "Astro build");
       server = spawn(
-        "hugo",
-        [
-          "server",
-          "--environment",
-          "production",
-          "--minify",
-          "--renderToMemory",
-          "--disableLiveReload",
-          "--disableFastRender",
-          "--noHTTPCache",
-          "--bind",
-          "127.0.0.1",
-          "--port",
-          "4173",
-          "--baseURL",
-          localURL,
-        ],
-        { stdio: "inherit" },
+        process.execPath,
+        [astroCLI, "preview", "--host", "127.0.0.1", "--port", "4173"],
+        {
+          cwd: projectRoot,
+          env: previewEnv,
+          stdio: "inherit",
+        },
       );
       await delay(100);
       await waitForServer(localURL, server);
@@ -229,6 +236,9 @@ async function main(): Promise<void> {
     process.off("SIGINT", handleSignal);
     process.off("SIGTERM", handleSignal);
     stopServer();
+    if (!requestedURL) {
+      await rm(previewOutDir, { force: true, recursive: true });
+    }
   }
 }
 

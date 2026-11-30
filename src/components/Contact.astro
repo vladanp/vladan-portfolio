@@ -1,0 +1,47 @@
+---
+import type { HomepageData } from "../data/homepage";
+import { site } from "../data/site";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props {
+  homepage: HomepageData;
+}
+
+const { homepage } = Astro.props;
+---
+
+<section id="contact" class="indexed-section" aria-labelledby="contact-heading">
+  <div class="site-shell indexed-section__grid">
+    <SectionHeading id="contact" title={homepage.contactSectionTitle} />
+    <div class="contact__content">
+      <h3>{homepage.aboutTitle}</h3>
+      <p class="contact__about">{homepage.aboutSummary}</p>
+      <ul class="contact-links" aria-label="Contact and professional profiles">
+        <li>
+          <a
+            href={`mailto:${site.email}`}
+            aria-label={`Email ${site.name}, opens an email composer`}
+          >
+            <span>Email</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        {
+          site.socialLinks.map((link) => (
+            <li>
+              <a
+                href={link.url}
+                target="_blank"
+                rel="me noopener"
+                aria-label={`${link.name} profile, opens in a new tab`}
+              >
+                <span>{link.name}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

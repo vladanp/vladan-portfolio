@@ -1,0 +1,49 @@
+---
+import type { HomepageData } from "../data/homepage";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props {
+  homepage: HomepageData;
+}
+
+const { homepage } = Astro.props;
+---
+
+<section
+  id="approach"
+  class="indexed-section"
+  aria-labelledby="approach-heading"
+>
+  <div class="site-shell indexed-section__grid">
+    <SectionHeading id="approach" title={homepage.approachSectionTitle} />
+    <div>
+      <p class="section-lede">{homepage.approachLede}</p>
+      <p class="approach__intro">{homepage.approachIntro}</p>
+      <div class="approach-list">
+        {
+          homepage.approach.map((item) => (
+            <article class="approach-item">
+              <h3>{item.title}</h3>
+              <p>{item.summary}</p>
+            </article>
+          ))
+        }
+      </div>
+      <article class="ai-approach">
+        <p class="eyebrow">{homepage.aiLabel}</p>
+        <h3>{homepage.aiTitle}</h3>
+        <p>{homepage.aiSummary}</p>
+      </article>
+      <dl class="toolsets">
+        {
+          homepage.toolsets.map((toolset) => (
+            <div class="toolsets__row">
+              <dt>{toolset.label}</dt>
+              <dd>{toolset.items.replaceAll(" · ", "\u00a0· ")}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>

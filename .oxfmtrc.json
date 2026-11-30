@@ -1,5 +1,14 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "printWidth": 80,
-  "ignorePatterns": ["**/*.html", "layouts/**", "pnpm-lock.yaml"]
+  "ignorePatterns": [
+    "**/*.astro",
+    "dist/**",
+    ".astro/**",
+    ".astro-*-dist/**",
+    "playwright-report/**",
+    "e2e-results/**",
+    ".lighthouseci/**",
+    "pnpm-lock.yaml"
+  ]
 }

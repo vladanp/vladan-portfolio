@@ -1,9 +1,7 @@
-# Hugo files
-public/
-resources/
-.hugo_cache/
-hugo_stats.json
-.hugo_build.lock
+# Astro build and generated types
+dist/
+.astro/
+.astro-*-dist/
 
 # Node dependencies and logs
 node_modules/
@@ -19,9 +17,6 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.swp
-
-# Hugo temp directories
-/cache/
 
 # Playwright
 /e2e-results/

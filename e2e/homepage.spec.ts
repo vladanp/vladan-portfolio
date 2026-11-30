@@ -141,8 +141,14 @@ test.describe("homepage", () => {
     );
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
-      "http://127.0.0.1:1313/",
+      "http://127.0.0.1:4321/",
     );
+    await expect(
+      page.locator('link[rel="alternate"][type="text/markdown"]'),
+    ).toHaveAttribute("href", "/index.md");
+    await expect(
+      page.locator('script:not([type="application/ld+json"])'),
+    ).toHaveCount(0);
 
     await Promise.all(
       [
@@ -184,12 +190,12 @@ test.describe("homepage", () => {
       "@context": "https://schema.org",
       "@graph": expect.arrayContaining([
         {
-          "@id": "http://127.0.0.1:1313/#website",
+          "@id": "http://127.0.0.1:4321/#website",
           "@type": "WebSite",
           alternateName: ["Vladan Petrovic", "vladan.dev"],
           inLanguage: "en-US",
           name: "Vladan Petrović",
-          url: "http://127.0.0.1:1313/",
+          url: "http://127.0.0.1:4321/",
         },
       ]),
     });
@@ -201,7 +207,7 @@ test.describe("homepage", () => {
       "@type": "ProfilePage",
       dateCreated: "2024-08-19T11:56:48+02:00",
       mainEntity: {
-        "@id": "http://127.0.0.1:1313/#person",
+        "@id": "http://127.0.0.1:4321/#person",
         "@type": "Person",
         alternateName: "Vladan Petrovic",
         description,
@@ -222,7 +228,7 @@ test.describe("homepage", () => {
           "https://www.linkedin.com/in/vladanpet",
           "https://github.com/vladanp",
         ],
-        url: "http://127.0.0.1:1313/",
+        url: "http://127.0.0.1:4321/",
         worksFor: {
           "@type": "Organization",
           name: "Rivian",
@@ -232,10 +238,10 @@ test.describe("homepage", () => {
       description,
       inLanguage: "en-US",
       isPartOf: {
-        "@id": "http://127.0.0.1:1313/#website",
+        "@id": "http://127.0.0.1:4321/#website",
       },
       name: await page.title(),
-      url: "http://127.0.0.1:1313/",
+      url: "http://127.0.0.1:4321/",
     });
     expect(Date.parse(profilePage.dateModified)).not.toBeNaN();
     expect(Date.parse(profilePage.dateModified)).toBeGreaterThanOrEqual(

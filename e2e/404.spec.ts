@@ -21,7 +21,9 @@ test.describe("404 page", () => {
       "aria-hidden",
       "true",
     );
-    const inlineCSS = await page.locator("style").textContent();
+    const inlineCSS = (await page.locator("style").allTextContents()).join(
+      "\n",
+    );
     expect(inlineCSS).toContain(".error-page");
     expect(inlineCSS).not.toContain(".hero__title");
   });
