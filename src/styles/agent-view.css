@@ -162,11 +162,6 @@
       border-top-color: var(--agent-rule);
     }
 
-    & .site-nav__item--section {
-      visibility: hidden;
-      pointer-events: none;
-    }
-
     & .view-switch {
       border-color: var(--agent-rule);
       background: var(--agent-surface);

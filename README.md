@@ -5,8 +5,8 @@
 
 Source for [vladan.dev](https://vladan.dev/), the portfolio of Vladan
 Petrovic, a Senior Software Engineer. It is a lightweight Astro 7 static site
-with zero client JavaScript, inlined Lightning CSS, built in hash based Content
-Security Policy, and no external runtime dependencies.
+with minimal progressive enhancement JavaScript, inlined Lightning CSS, built in
+hash based Content Security Policy, and no external runtime dependencies.
 
 ## Technology
 
@@ -64,7 +64,7 @@ Conventional Commit checks. Install them by running `pnpm install` or
 - `src/content/` and `src/content.config.ts`: Zod validated homepage Markdown
   content
 - `src/layouts/` and `src/components/`: Astro layout, editorial sections, and
-  zero JavaScript Human and Agent mode views
+  Human and Agent mode views
 - `src/pages/`: homepage, `404.html`, `manifest.json`, `robots.txt`,
   `sitemap.xml`, `llms.txt`, and `index.md` static routes
 - `src/styles/`: layered modern CSS (`@layer`, `:has()`, `light-dark()`,
