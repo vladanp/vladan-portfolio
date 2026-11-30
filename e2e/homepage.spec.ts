@@ -265,4 +265,34 @@ test.describe("homepage", () => {
     ].join("\n");
     expect(copy).not.toMatch(/[\u2012-\u2015\u2212]|[\p{L}\d]-\p{L}/u);
   });
+
+  test("switches cleanly between human editorial and agent views", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const humanRadio = page.getByRole("radio", { name: "Human" });
+    const agentRadio = page.getByRole("radio", { name: "Agent" });
+    const agentView = page.locator("#agent-view");
+
+    await expect(humanRadio).toBeChecked();
+    await expect(agentView).toBeHidden();
+
+    await page.locator('label[for="view-agent"]').click();
+    await expect(agentRadio).toBeChecked();
+    await expect(agentView).toBeVisible();
+    await expect(agentView).toContainText("# Vladan Petrović");
+    await expect(agentView).toContainText('"ProfilePage"');
+    await expect(
+      agentView.getByRole("link", { name: /Open \/index\.md/ }),
+    ).toHaveAttribute("href", "/index.md");
+    await expect(
+      agentView.getByRole("link", { name: /Open \/llms\.txt/ }),
+    ).toHaveAttribute("href", "/llms.txt");
+
+    await page.locator('label[for="view-human"]').click();
+    await expect(humanRadio).toBeChecked();
+    await expect(agentView).toBeHidden();
+    await expect(page.locator("#hero-title")).toBeVisible();
+  });
 });

@@ -12,14 +12,17 @@ const { homepage } = Astro.props;
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="site-shell hero__inner">
-    <div class="hero__context">
-      <p class="eyebrow">{homepage.profileLabel}</p>
-      <p class="hero__location">{site.location}</p>
-    </div>
-    <div>
-      <h1 id="hero-title" class="hero__title">{site.name}</h1>
-      <p class="hero__role">{site.jobTitle}</p>
+    <div class="hero__lead">
+      <div class="hero__kicker">
+        <p class="eyebrow">{homepage.profileLabel}</p>
+        <p class="hero__role">{site.jobTitle}</p>
+      </div>
+      <h1 id="hero-title" class="hero__title">
+        {site.firstName} <em class="hero__title-accent">{site.lastName}</em>
+      </h1>
       <p class="hero__statement">{homepage.heroStatement}</p>
+    </div>
+    <div class="hero__aside">
       <div class="current-role">
         <p class="eyebrow">{homepage.currentRoleLabel}</p>
         <p class="current-role__position">
@@ -38,6 +41,10 @@ const { homepage } = Astro.props;
             </span>
           </a>
         </p>
+      </div>
+      <div class="hero__context">
+        <p class="eyebrow">Location</p>
+        <p class="hero__location">{site.location}</p>
       </div>
     </div>
   </div>
