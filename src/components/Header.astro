@@ -30,59 +30,57 @@ const sectionPrefix = isHome ? "" : "/";
       </a>
       <span class="site-header__meta" aria-hidden="true">{site.location}</span>
     </div>
-    <div class="site-header__controls">
-      <nav class="site-nav" aria-label="Primary navigation">
-        <ul class="site-nav__list">
-          <li class="site-nav__item site-nav__item--section">
-            <a href={`${sectionPrefix}#approach`}>Approach</a>
-          </li>
-          <li class="site-nav__item site-nav__item--section">
-            <a href={`${sectionPrefix}#contact`}>Contact</a>
-          </li>
-          {
-            site.socialLinks.map((link) => (
-              <li class="site-nav__item">
-                <a
-                  href={link.url}
-                  target="_blank"
-                  rel="me noopener"
-                  aria-label={`${link.name} profile, opens in a new tab`}
-                >
-                  {link.name}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-      {
-        isHome && (
-          <fieldset class="view-switch">
-            <legend class="visually-hidden">View mode</legend>
-            <input
-              id="view-human"
-              class="view-switch__input visually-hidden"
-              type="radio"
-              name="view-mode"
-              value="human"
-              checked
-            />
-            <label class="view-switch__label" for="view-human">
-              Human
-            </label>
-            <input
-              id="view-agent"
-              class="view-switch__input visually-hidden"
-              type="radio"
-              name="view-mode"
-              value="agent"
-            />
-            <label class="view-switch__label" for="view-agent">
-              Agent
-            </label>
-          </fieldset>
-        )
-      }
-    </div>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <ul class="site-nav__list">
+        <li class="site-nav__item site-nav__item--section">
+          <a href={`${sectionPrefix}#approach`}>Approach</a>
+        </li>
+        <li class="site-nav__item site-nav__item--section">
+          <a href={`${sectionPrefix}#contact`}>Contact</a>
+        </li>
+        {
+          site.socialLinks.map((link) => (
+            <li class="site-nav__item">
+              <a
+                href={link.url}
+                target="_blank"
+                rel="me noopener"
+                aria-label={`${link.name} profile, opens in a new tab`}
+              >
+                {link.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    {
+      isHome && (
+        <fieldset class="view-switch">
+          <legend class="visually-hidden">View mode</legend>
+          <input
+            id="view-human"
+            class="view-switch__input visually-hidden"
+            type="radio"
+            name="view-mode"
+            value="human"
+            checked
+          />
+          <label class="view-switch__label" for="view-human">
+            Human
+          </label>
+          <input
+            id="view-agent"
+            class="view-switch__input visually-hidden"
+            type="radio"
+            name="view-mode"
+            value="agent"
+          />
+          <label class="view-switch__label" for="view-agent">
+            Agent
+          </label>
+        </fieldset>
+      )
+    }
   </div>
 </header>

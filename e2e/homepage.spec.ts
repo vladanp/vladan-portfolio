@@ -274,6 +274,14 @@ test.describe("homepage", () => {
     const humanRadio = page.getByRole("radio", { name: "Human" });
     const agentRadio = page.getByRole("radio", { name: "Agent" });
     const agentView = page.locator("#agent-view");
+    const identityBox = await page
+      .locator(".site-header__identity")
+      .boundingBox();
+    const switchBox = await page.locator(".view-switch").boundingBox();
+
+    expect(identityBox).not.toBeNull();
+    expect(switchBox).not.toBeNull();
+    expect(Math.abs(switchBox!.y - identityBox!.y)).toBeLessThan(16);
 
     await expect(humanRadio).toBeChecked();
     await expect(agentView).toBeHidden();
@@ -284,10 +292,10 @@ test.describe("homepage", () => {
     await expect(agentView).toContainText("# Vladan Petrović");
     await expect(agentView).toContainText('"ProfilePage"');
     await expect(
-      agentView.getByRole("link", { name: /Open \/index\.md/ }),
+      agentView.getByRole("link", { name: /Raw index\.md/ }),
     ).toHaveAttribute("href", "/index.md");
     await expect(
-      agentView.getByRole("link", { name: /Open \/llms\.txt/ }),
+      agentView.getByRole("link", { name: /Raw llms\.txt/ }),
     ).toHaveAttribute("href", "/llms.txt");
 
     await page.locator('label[for="view-human"]').click();
