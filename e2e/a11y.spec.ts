@@ -75,7 +75,7 @@ test.describe("accessibility", () => {
       await page.locator('label[for="view-agent"]').click();
       await expect(page.locator("#agent-view")).toBeVisible();
       await page.evaluate(() =>
-        Promise.all(
+        Promise.allSettled(
           document.getAnimations().map((animation) => animation.finished),
         ),
       );
