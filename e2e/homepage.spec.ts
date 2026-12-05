@@ -202,6 +202,9 @@ test.describe("homepage", () => {
           alternateName: ["Vladan Petrovic", "vladan.dev"],
           inLanguage: "en-US",
           name: "Vladan Petrović",
+          publisher: {
+            "@id": "http://127.0.0.1:4321/#person",
+          },
           url: "http://127.0.0.1:4321/",
         },
       ]),
@@ -211,19 +214,33 @@ test.describe("homepage", () => {
       (item: { "@type": string }) => item["@type"] === "ProfilePage",
     );
     expect(profilePage).toMatchObject({
+      "@id": "http://127.0.0.1:4321/#profilepage",
       "@type": "ProfilePage",
       dateCreated: "2024-08-19T11:56:48+02:00",
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: socialImageURL,
+      },
       mainEntity: {
         "@id": "http://127.0.0.1:4321/#person",
         "@type": "Person",
         alternateName: "Vladan Petrovic",
         description,
+        familyName: "Petrović",
+        givenName: "Vladan",
         homeLocation: {
           "@type": "Place",
           name: "Belgrade, Serbia",
         },
+        identifier: "vladanp",
+        image: socialImageURL,
         jobTitle: "Senior Software Engineer",
         knowsAbout: [
+          "TypeScript",
+          "JavaScript",
+          "React",
+          "Next.js",
+          "Node.js",
           "Full stack software development",
           "Software architecture",
           "Continuous integration",
@@ -292,6 +309,7 @@ test.describe("homepage", () => {
 
     await expect(humanRadio).toBeChecked();
     await expect(agentView).toBeHidden();
+    await expect(agentView).toHaveAttribute("data-nosnippet", "");
 
     await page.locator('label[for="view-agent"]').click();
     await expect(agentRadio).toBeChecked();
@@ -309,13 +327,22 @@ test.describe("homepage", () => {
     );
     await expect(agentView).toContainText("# Vladan Petrović");
     await expect(agentView).toContainText('"ProfilePage"');
-    await expect(
-      agentView.getByRole("link", { name: /Raw index\.md/ }),
-    ).toHaveAttribute("href", "/index.md");
+    const rawMarkdownLink = agentView.getByRole("link", {
+      name: /Raw index\.md/,
+    });
+    await expect(rawMarkdownLink).toHaveAttribute("href", "/index.md");
     await expect(
       agentView.getByRole("link", { name: /Raw llms\.txt/ }),
     ).toHaveAttribute("href", "/llms.txt");
 
+    await rawMarkdownLink.focus();
+    await page.keyboard.press("Escape");
+    await expect(humanRadio).toBeChecked();
+    await expect(humanRadio).toBeFocused();
+    await expect(agentView).toBeHidden();
+
+    await page.locator('label[for="view-agent"]').click();
+    await expect(agentView).toBeVisible();
     await page.locator(".site-nav a", { hasText: "Approach" }).click();
     await expect(humanRadio).toBeChecked();
     await expect(agentView).toBeHidden();

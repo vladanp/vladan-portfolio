@@ -65,7 +65,7 @@ Conventional Commit checks. Install them by running `pnpm install` or
   content
 - `src/layouts/` and `src/components/`: Astro layout, editorial sections, and
   Human and Agent mode views
-- `src/pages/`: homepage, `404.html`, `manifest.json`, `robots.txt`,
+- `src/pages/`: homepage, `404.html`, `manifest.webmanifest`, `robots.txt`,
   `sitemap.xml`, `llms.txt`, and `index.md` static routes
 - `src/styles/`: layered modern CSS (`@layer`, `:has()`, `light-dark()`,
   `oklch()`, native nesting) compiled and inlined with Lightning CSS
