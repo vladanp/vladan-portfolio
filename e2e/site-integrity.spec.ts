@@ -61,14 +61,16 @@ test.describe("generated site integrity", () => {
     expect(llmsText).toContain("# Vladan Petrović");
     expect(llmsText).toContain("http://127.0.0.1:4321/index.md");
     expect(llmsText).toContain("Rivian");
+    expect(llmsText).toContain("Claude Code");
     expect(llmsText).toContain("mailto:hello@vladan.dev");
 
     const markdownResponse = await request.get("/index.md");
     expect(markdownResponse.status()).toBe(200);
     const markdownText = await markdownResponse.text();
     expect(markdownText).toContain("# Vladan Petrović");
-    expect(markdownText).toContain("## Approach");
-    expect(markdownText).toContain("## About and contact");
+    expect(markdownText).toContain("## Stack");
+    expect(markdownText).toContain("Turborepo");
+    expect(markdownText).toContain("## Contact");
     expect(markdownText).toContain("Canonical page: http://127.0.0.1:4321/");
 
     expect((await request.get("/favicon.ico")).status()).toBe(200);
@@ -159,7 +161,7 @@ test.describe("generated site integrity", () => {
       )
     ).flat();
 
-    expect(links.length).toBeGreaterThanOrEqual(8);
+    expect(links.length).toBeGreaterThanOrEqual(2);
     const brokenLinks = links.filter((link) => {
       const url = new URL(link);
       const ids = idsByPath.get(url.pathname) ?? [];
@@ -231,43 +233,12 @@ test.describe("generated site integrity", () => {
     await page.setViewportSize({ width: 320, height: 568 });
     await page.goto("/");
 
-    const columnCount = await page
-      .locator(".hero__inner")
-      .evaluate(
-        (element) =>
-          getComputedStyle(element).gridTemplateColumns.split(" ").length,
-      );
-    expect(columnCount).toBe(1);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth,
       ),
     ).toBe(true);
-
-    const toolsetLabel = await page
-      .locator(".toolsets dt")
-      .first()
-      .boundingBox();
-    const toolsetValue = await page
-      .locator(".toolsets dd")
-      .first()
-      .boundingBox();
-    expect(toolsetValue!.x).toBeCloseTo(toolsetLabel!.x, 0);
-
-    const approachPaddings = await page
-      .locator(".approach-item")
-      .evaluateAll((items) =>
-        items.map((item) => {
-          const style = getComputedStyle(item);
-          return {
-            left: style.paddingLeft,
-            right: style.paddingRight,
-          };
-        }),
-      );
-    expect(approachPaddings).toEqual(
-      approachPaddings.map(() => ({ left: "0px", right: "0px" })),
-    );
+    await expect(page.locator(".contact-links__address")).toBeHidden();
   });
 
   test("renders readable dark mode print styles without inverted logos", async ({
@@ -278,15 +249,17 @@ test.describe("generated site integrity", () => {
 
     const styles = await page.evaluate(() => {
       const bodyStyle = getComputedStyle(document.body);
-      const logo = document.querySelector(".current-role__logo svg")!;
+      const logo = document.querySelector(".employer-wordmark__logo svg")!;
       const logoStyle = getComputedStyle(logo);
-      const navStyle = getComputedStyle(document.querySelector(".site-nav")!);
+      const endpointsStyle = getComputedStyle(
+        document.querySelector(".site-footer__endpoints")!,
+      );
       return {
         bodyBackground: bodyStyle.backgroundColor,
         bodyColor: bodyStyle.color,
         logoColor: logoStyle.color,
         logoFilter: logoStyle.filter,
-        navDisplay: navStyle.display,
+        endpointsDisplay: endpointsStyle.display,
       };
     });
 
@@ -295,7 +268,7 @@ test.describe("generated site integrity", () => {
       bodyColor: "rgb(0, 0, 0)",
       logoColor: "rgb(0, 0, 0)",
       logoFilter: "none",
-      navDisplay: "none",
+      endpointsDisplay: "none",
     });
   });
 
@@ -324,13 +297,8 @@ test.describe("generated site integrity", () => {
     await page.goto("/");
 
     expect(
-      await page.evaluate(
-        () => getComputedStyle(document.documentElement).scrollBehavior,
-      ),
-    ).toBe("auto");
-    expect(
       await page
-        .locator(".site-nav a")
+        .locator(".contact-links a")
         .first()
         .evaluate((element) => getComputedStyle(element).transitionDuration),
     ).toBe("0s");

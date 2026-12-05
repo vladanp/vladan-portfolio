@@ -6,7 +6,6 @@ import favicon32 from "../assets/images/favicon-32x32.png";
 import faviconSvgUrl from "../assets/images/favicon.svg?url";
 import ogImage from "../assets/images/og-image.png";
 import Footer from "../components/Footer.astro";
-import Header from "../components/Header.astro";
 import { site } from "../data/site";
 
 interface Props {
@@ -38,51 +37,48 @@ const socialImageURL = new URL(ogImage.src, siteOrigin).href;
     <meta name="description" content={description} />
     <meta name="author" content={site.searchName} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    {
-      is404 ? (
-        <meta name="robots" content="noindex" />
-      ) : (
-        <meta name="robots" content="index, follow, max-image-preview:large" />
-      )
-    }
+    {is404 ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <meta
+        name="robots"
+        content="index, follow, max-image-preview:large, max-snippet:-1"
+      />
+    )}
     {buildRevision && <meta name="build-revision" content={buildRevision} />}
 
-    {
-      isHome && (
-        <>
-          <link rel="canonical" href={homeURL} />
-          <link
-            rel="alternate"
-            type="text/markdown"
-            href="/index.md"
-            title="Markdown version"
-          />
+    {isHome && (
+      <>
+        <link rel="canonical" href={homeURL} />
+        <link
+          rel="alternate"
+          type="text/markdown"
+          href="/index.md"
+          title="Markdown version"
+        />
 
-          <meta property="og:title" content={pageTitle} />
-          <meta property="og:description" content={description} />
-          <meta property="og:type" content="profile" />
-          <meta property="profile:first_name" content={site.firstName} />
-          <meta property="profile:last_name" content={site.lastName} />
-          <meta property="og:url" content={homeURL} />
-          <meta property="og:site_name" content={site.name} />
-          <meta
-            property="og:locale"
-            content={site.locale.replace("-", "_")}
-          />
-          <meta property="og:image" content={socialImageURL} />
-          <meta property="og:image:type" content="image/png" />
-          <meta property="og:image:width" content={String(ogImage.width)} />
-          <meta property="og:image:height" content={String(ogImage.height)} />
-          <meta property="og:image:alt" content={site.socialImageAlt} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="profile" />
+        <meta property="profile:first_name" content={site.firstName} />
+        <meta property="profile:last_name" content={site.lastName} />
+        <meta property="profile:username" content={site.handle} />
+        <meta property="og:url" content={homeURL} />
+        <meta property="og:site_name" content={site.name} />
+        <meta property="og:locale" content={site.locale.replace("-", "_")} />
+        <meta property="og:image" content={socialImageURL} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content={String(ogImage.width)} />
+        <meta property="og:image:height" content={String(ogImage.height)} />
+        <meta property="og:image:alt" content={site.socialImageAlt} />
 
-          <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:title" content={pageTitle} />
-          <meta name="twitter:description" content={description} />
-          <meta name="twitter:image" content={socialImageURL} />
-          <meta name="twitter:image:alt" content={site.socialImageAlt} />
-        </>
-      )
-    }
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={socialImageURL} />
+        <meta name="twitter:image:alt" content={site.socialImageAlt} />
+      </>
+    )}
 
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta
@@ -102,20 +98,21 @@ const socialImageURL = new URL(ogImage.src, siteOrigin).href;
     <link rel="icon" href={faviconSvgUrl} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={appleIcon.src} sizes="180x180" />
 
-    {
-      structuredData && (
-        <script
-          is:inline
-          type="application/ld+json"
-          set:html={JSON.stringify(structuredData)}
-        />
-      )
-    }
+    {structuredData && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(structuredData)}
+      />
+    )}
   </head>
-  <body id="top">
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <Header isHome={isHome} />
-    <slot />
-    <Footer />
+  <body>
+    <a class="skip-link" href="#main-content">
+      Skip to content
+    </a>
+    <div class="page-frame">
+      <slot />
+      <Footer />
+    </div>
   </body>
 </html>

@@ -39,9 +39,9 @@ two spaces. Oxfmt wraps at 80 columns; run `pnpm format` before committing.
 Oxlint treats correctness, suspicious, and performance findings as errors. Use
 PascalCase filenames for Astro components and layouts, lowercase hyphen
 separated filenames for CSS and scripts, BEM style CSS classes such as
-`current-role__title`, and `*.spec.ts` for tests. Follow existing Astro
-template formatting because Oxfmt excludes `.astro` files. Regenerate PNG site
-icons with `pnpm site-icons:build` and the social preview with
+`profile__title`, and `*.spec.ts` for tests. Oxfmt formats `.astro` templates
+alongside TypeScript, CSS, and Markdown via its `astro` option. Regenerate PNG
+site icons with `pnpm site-icons:build` and the social preview with
 `pnpm social-image:build`; do not edit the generated PNG outputs by hand.
 
 In public facing prose, portfolio copy, documentation, and code comments, do
