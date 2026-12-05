@@ -7,6 +7,8 @@ export interface StructuredDataOptions {
   readonly dateCreated: string;
   readonly dateModified: string;
   readonly socialImageURL: string;
+  readonly socialImageWidth: number;
+  readonly socialImageHeight: number;
 }
 
 export function buildStructuredData({
@@ -16,6 +18,8 @@ export function buildStructuredData({
   dateCreated,
   dateModified,
   socialImageURL,
+  socialImageWidth,
+  socialImageHeight,
 }: StructuredDataOptions) {
   return {
     "@context": "https://schema.org",
@@ -42,6 +46,9 @@ export function buildStructuredData({
         primaryImageOfPage: {
           "@type": "ImageObject",
           url: socialImageURL,
+          width: socialImageWidth,
+          height: socialImageHeight,
+          caption: site.socialImageAlt,
         },
         mainEntity: {
           "@id": `${homeURL}#person`,
@@ -59,6 +66,11 @@ export function buildStructuredData({
           homeLocation: {
             "@type": "Place",
             name: site.location,
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: site.addressLocality,
+              addressCountry: site.addressCountry,
+            },
           },
           sameAs: site.socialLinks.map((link) => link.url),
           worksFor: {

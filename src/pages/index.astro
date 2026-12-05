@@ -1,9 +1,6 @@
 ---
 import ogImage from "../assets/images/og-image.png";
-import AgentView from "../components/AgentView.astro";
-import Approach from "../components/Approach.astro";
-import Contact from "../components/Contact.astro";
-import Hero from "../components/Hero.astro";
+import RivianWordmark from "../assets/images/rivian-wordmark.svg";
 import { getLastModifiedISO } from "../data/git";
 import { getHomepageData } from "../data/homepage";
 import { site } from "../data/site";
@@ -23,20 +20,79 @@ const structuredData = buildStructuredData({
   dateCreated: homepage.date,
   dateModified,
   socialImageURL,
+  socialImageWidth: ogImage.width,
+  socialImageHeight: ogImage.height,
 });
 ---
 
 <BaseLayout structuredData={structuredData}>
-  <main id="main-content" tabindex="-1">
-    <div class="human-view">
-      <Hero homepage={homepage} />
-      <Approach homepage={homepage} />
-      <Contact homepage={homepage} />
+  <main id="main-content" class="profile" tabindex="-1">
+    <div class="profile__header">
+      <p class="profile__eyebrow">
+        <span>{site.jobTitle}</span>
+        <span class="profile__separator" aria-hidden="true">
+          ·
+        </span>
+        <span>{site.location}</span>
+      </p>
+      <h1 class="profile__title">{site.name}</h1>
+      <p class="profile__employer">
+        <span>{homepage.currentRoleLabel}</span>
+        <a
+          class="employer-wordmark"
+          href={site.currentEmployerUrl}
+          aria-label={`${site.currentEmployer} company website, opens in a new tab`}
+          target="_blank"
+          rel="external noopener"
+        >
+          <span class="visually-hidden">{site.currentEmployer}</span>
+          <span class="employer-wordmark__logo" aria-hidden="true">
+            <RivianWordmark />
+          </span>
+        </a>
+      </p>
     </div>
-    <AgentView
-      homepage={homepage}
-      siteOrigin={siteOrigin}
-      structuredData={structuredData}
-    />
+
+    <div class="profile__bio">
+      <p>{homepage.intro}</p>
+      <p class="profile__secondary">{homepage.aiFocus}</p>
+    </div>
+
+    <ul class="stack-list" aria-label="Core technologies">
+      {homepage.stack.map((item) => (
+        <li class="stack-list__item">{item}</li>
+      ))}
+    </ul>
+
+    <nav class="contact-nav" aria-label="Contact and professional profiles">
+      <ul class="contact-links">
+        <li>
+          <a href={`mailto:${site.email}`}>
+            <span class="contact-links__label">Email</span>
+            <span class="contact-links__detail">
+              <span class="contact-links__address">{site.email}</span>
+              <span class="contact-links__arrow" aria-hidden="true">
+                ↗
+              </span>
+            </span>
+          </a>
+        </li>
+        {site.socialLinks.map((link) => (
+          <li>
+            <a
+              href={link.url}
+              target="_blank"
+              rel="me noopener"
+              aria-label={`${link.name} profile, opens in a new tab`}
+            >
+              <span class="contact-links__label">{link.name}</span>
+              <span class="contact-links__arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   </main>
 </BaseLayout>

@@ -7,14 +7,8 @@ test.describe("404 page", () => {
     const response = await page.goto("/not-a-real-page");
 
     expect(response?.status()).toBe(404);
+    await expect(page.locator("header")).toHaveCount(0);
     await expect(page.locator("main")).toHaveCount(1);
-    await expect(page.locator(".site-header__identity")).toHaveText(
-      "Vladan Petrović",
-    );
-    await expect(page.locator(".site-header__identity")).toHaveAttribute(
-      "href",
-      "/",
-    );
     await expect(page.locator("h1")).toHaveText("Page Not Found");
     await expect(page.locator(".error-page__code")).toHaveText("404");
     await expect(page.locator(".error-page__code")).toHaveAttribute(
@@ -25,7 +19,7 @@ test.describe("404 page", () => {
       "\n",
     );
     expect(inlineCSS).toContain(".error-page");
-    expect(inlineCSS).not.toContain(".hero__title");
+    expect(inlineCSS).not.toContain(".profile__title");
   });
 
   test("home link has matching visible and accessible text", async ({

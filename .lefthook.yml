@@ -1,7 +1,7 @@
 pre-commit:
   commands:
     format-check:
-      glob: "*.{ts,js,mjs,css,html,json,yml,yaml,md,toml}"
+      glob: "*.{astro,ts,js,mjs,css,html,json,yml,yaml,md,toml}"
       run: pnpm format:check
     lint:
       glob: "*.{ts,js,mjs}"
