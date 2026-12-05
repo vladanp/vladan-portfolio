@@ -90,13 +90,22 @@ const sectionPrefix = isHome ? "" : "/";
     <script>
       const humanInput = document.getElementById("view-human");
       const agentInput = document.getElementById("view-agent");
+      const agentView = document.getElementById("agent-view");
 
       if (
         humanInput instanceof HTMLInputElement &&
         agentInput instanceof HTMLInputElement
       ) {
-        const returnToHuman = () => {
+        const returnToHuman = (restoreFocus = false) => {
           humanInput.checked = true;
+          if (
+            restoreFocus &&
+            agentView &&
+            document.activeElement instanceof Node &&
+            agentView.contains(document.activeElement)
+          ) {
+            humanInput.focus();
+          }
         };
 
         document
@@ -128,7 +137,7 @@ const sectionPrefix = isHome ? "" : "/";
 
         document.addEventListener("keydown", (event) => {
           if (event.key === "Escape" && agentInput.checked) {
-            returnToHuman();
+            returnToHuman(true);
           }
         });
       }

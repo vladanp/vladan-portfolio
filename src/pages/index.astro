@@ -1,4 +1,5 @@
 ---
+import ogImage from "../assets/images/og-image.png";
 import AgentView from "../components/AgentView.astro";
 import Approach from "../components/Approach.astro";
 import Contact from "../components/Contact.astro";
@@ -14,16 +15,18 @@ const homepage = await getHomepageData();
 const dateModified = getLastModifiedISO(homepage.date);
 const siteOrigin = Astro.site ?? new URL(site.baseURL);
 const homeURL = new URL("/", siteOrigin).href;
+const socialImageURL = new URL(ogImage.src, siteOrigin).href;
 const structuredData = buildStructuredData({
   homeURL,
   pageTitle: site.title,
   description: site.description,
   dateCreated: homepage.date,
   dateModified,
+  socialImageURL,
 });
 ---
 
-<BaseLayout dateCreated={homepage.date} dateModified={dateModified}>
+<BaseLayout structuredData={structuredData}>
   <main id="main-content" tabindex="-1">
     <div class="human-view">
       <Hero homepage={homepage} />

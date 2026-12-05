@@ -8,15 +8,13 @@ import ogImage from "../assets/images/og-image.png";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import { site } from "../data/site";
-import { buildStructuredData } from "../data/structured-data";
 
 interface Props {
   is404?: boolean;
-  dateCreated?: string;
-  dateModified?: string;
+  structuredData?: unknown;
 }
 
-const { is404 = false, dateCreated, dateModified } = Astro.props;
+const { is404 = false, structuredData = null } = Astro.props;
 const isHome = !is404;
 
 const pageTitle = is404 ? `Page Not Found | ${site.title}` : site.title;
@@ -27,17 +25,6 @@ const buildRevision = process.env.BUILD_REVISION;
 const siteOrigin = Astro.site ?? new URL(site.baseURL);
 const homeURL = new URL("/", siteOrigin).href;
 const socialImageURL = new URL(ogImage.src, siteOrigin).href;
-
-const structuredData =
-  isHome && dateCreated && dateModified
-    ? buildStructuredData({
-        homeURL,
-        pageTitle,
-        description,
-        dateCreated,
-        dateModified,
-      })
-    : null;
 ---
 
 <!doctype html>
@@ -97,7 +84,7 @@ const structuredData =
       )
     }
 
-    <link rel="manifest" href="/manifest.json" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta
       name="theme-color"
       content={site.themeColorLight}

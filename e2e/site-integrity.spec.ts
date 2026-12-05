@@ -18,8 +18,11 @@ test.describe("generated site integrity", () => {
     expect(sitemap.match(/<loc>/g)).toHaveLength(1);
     expect(sitemap.match(/<lastmod>/g)).toHaveLength(1);
 
-    const manifestResponse = await request.get("/manifest.json");
+    const manifestResponse = await request.get("/manifest.webmanifest");
     expect(manifestResponse.status()).toBe(200);
+    expect(manifestResponse.headers()["content-type"]).toContain(
+      "application/manifest+json",
+    );
     const manifest = await manifestResponse.json();
     expect(manifest).toMatchObject({
       background_color: "#f5f1e8",
@@ -45,7 +48,7 @@ test.describe("generated site integrity", () => {
       manifest.icons.map(async (icon: { src: string }) => {
         const iconURL = new URL(
           icon.src,
-          "http://127.0.0.1:4321/manifest.json",
+          "http://127.0.0.1:4321/manifest.webmanifest",
         );
         const iconResponse = await request.get(iconURL.href);
         expect(iconResponse.status()).toBe(200);
